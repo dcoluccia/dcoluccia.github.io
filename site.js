@@ -3,21 +3,86 @@ document.documentElement.classList.add('js');
 
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#site-nav');
-function closeMenu() {
-  menu?.setAttribute('aria-expanded', 'false');
-  navigation?.classList.remove('is-open');
-}
-menu?.addEventListener('click', () => {
-  const open = menu.getAttribute('aria-expanded') !== 'true';
-  menu.setAttribute('aria-expanded', String(open));
-  navigation.classList.toggle('is-open', open);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') {
-    closeMenu();
-    menu.focus();
+if (menu && navigation) {
+  const mobileMenu = window.matchMedia('(max-width: 760px)');
+  const header = menu.closest('.site-header');
+  const backdrop = document.createElement('div');
+  backdrop.className = 'menu-backdrop';
+  backdrop.setAttribute('aria-hidden', 'true');
+  navigation.before(backdrop);
+
+  const background = [...document.body.children, header.querySelector('.wordmark')]
+    .filter(element => element && element !== header && element.tagName !== 'SCRIPT');
+  let inertStates = [];
+  let isOpen = false;
+
+  function closeMenu(restoreFocus = false) {
+    isOpen = false;
+    menu.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-label', 'Open menu');
+    navigation.classList.remove('is-open');
+    navigation.inert = mobileMenu.matches;
+    document.documentElement.classList.remove('menu-open');
+    header.removeAttribute('role');
+    header.removeAttribute('aria-modal');
+    header.removeAttribute('aria-label');
+    inertStates.forEach(([element, wasInert]) => { element.inert = wasInert; });
+    inertStates = [];
+    if (restoreFocus) menu.focus({ preventScroll: true });
   }
-});
+
+  menu.addEventListener('click', () => {
+    if (!mobileMenu.matches) return;
+    if (isOpen) { closeMenu(true); return; }
+    isOpen = true;
+    menu.setAttribute('aria-expanded', 'true');
+    menu.setAttribute('aria-label', 'Close menu');
+    navigation.inert = false;
+    navigation.classList.add('is-open');
+    document.documentElement.classList.add('menu-open');
+    header.setAttribute('role', 'dialog');
+    header.setAttribute('aria-modal', 'true');
+    header.setAttribute('aria-label', 'Site menu');
+    inertStates = background.map(element => [element, element.inert]);
+    background.forEach(element => { element.inert = true; });
+    navigation.querySelector('a')?.focus({ preventScroll: true });
+  });
+
+  backdrop.addEventListener('click', () => closeMenu(true));
+  navigation.addEventListener('click', event => {
+    if (isOpen && event.target.closest('a')) closeMenu(true);
+  });
+  document.addEventListener('keydown', event => {
+    if (!isOpen) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeMenu(true);
+    } else if (event.key === 'Tab') {
+      const links = [...navigation.querySelectorAll('a[href]')];
+      const first = menu;
+      const last = links[links.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+  mobileMenu.addEventListener('change', () => {
+    const focusWasInMenu = isOpen && header.contains(document.activeElement);
+    closeMenu();
+    if (focusWasInMenu) {
+      const target = mobileMenu.matches ? menu : navigation.querySelector('a[aria-current], a');
+      target.focus({ preventScroll: true });
+    }
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) closeMenu();
+  });
+  closeMenu();
+}
 
 // Embedded maps hand wheel motion back to the page. Standalone maps still zoom.
 window.addEventListener('message', event => {

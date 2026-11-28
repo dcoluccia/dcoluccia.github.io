@@ -26,6 +26,7 @@ button{border:0;border-radius:0;background:none}
 .site-header nav a:hover,.site-header nav a[aria-current]{border-bottom-color:currentColor}
 .site-header nav .arrow-link:is(:hover,:focus-visible) .link-label{text-decoration:none}
 .menu-toggle{display:none}
+.menu-backdrop{display:none}
 main{min-height:calc(100vh - 211px);padding:47px var(--gutter) 100px;max-width:1800px;margin:auto}
 .page-research main{padding-bottom:300px}
 .site-footer{margin:0 var(--gutter);border-top:1px solid var(--line);min-height:108px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;font-size:var(--type-label);color:var(--muted)}
@@ -122,8 +123,20 @@ main{min-height:calc(100vh - 211px);padding:47px var(--gutter) 100px;max-width:1
 @media(max-width:1000px){.site-header nav{gap:19px}.wordmark{font-size:16px;letter-spacing:1px}.home-intro,.library,.split-page{gap:6%}.portrait{width:min(100%,240px)}.home-links{gap:23px}}
 @media(max-width:760px){
 :root{--type-page:50px;--type-feature:38px;--type-item:26px;--type-section:16px}
-html{scroll-padding-top:84px}.site-header{position:sticky;top:0;z-index:10;background:var(--paper);height:auto;min-height:60px;max-height:100dvh;overflow-y:auto;margin:0;flex-wrap:wrap;gap:0;padding:8px var(--gutter)}.wordmark{font-size:16px}.menu-toggle{display:none;font-size:12px;text-transform:uppercase;gap:10px;align-items:center;padding:8px 0}.js .menu-toggle{display:flex;min-height:44px}.menu-toggle span{font-size:21px;line-height:1;transition:transform .15s}.menu-toggle[aria-expanded="true"] span{transform:rotate(45deg)}
-.header-particles{display:none}.site-header nav{width:100%;gap:12px 25px;flex-wrap:wrap;padding-top:18px;margin-top:17px;border-top:1px solid var(--line)}.js .site-header nav{display:none}.js .site-header nav.is-open{display:flex}
+html{scroll-padding-top:84px;overflow-x:clip}.site-header{position:sticky;top:0;z-index:10;background:var(--paper);height:auto;min-height:60px;margin:0;flex-wrap:wrap;gap:0;padding:8px var(--gutter)}.wordmark{font-size:16px}.menu-toggle{display:none;font-size:12px;text-transform:uppercase;gap:10px;align-items:center;padding:8px 0}.js .menu-toggle{display:flex;min-height:44px;z-index:4}.menu-toggle span{font-size:21px;line-height:1;transition:transform .2s}.menu-toggle[aria-expanded="true"] span{transform:rotate(45deg)}
+.header-particles{display:none}.site-header nav{width:100%;gap:12px 25px;flex-wrap:wrap;padding-top:18px;margin-top:17px;border-top:1px solid var(--line)}
+/* The mobile drawer overlays the page without changing the header's height. */
+html.menu-open{overflow:hidden;overscroll-behavior:none}
+.js .menu-backdrop{display:block;position:fixed;inset:0;z-index:2;background:rgb(23 24 21 / 28%);opacity:0;visibility:hidden;touch-action:none;transition:opacity .3s ease,visibility 0s .3s}
+.menu-open .menu-backdrop{opacity:1;visibility:visible;transition-delay:0s}
+.js .site-header nav{position:fixed;inset:0 0 0 auto;z-index:3;width:min(85vw,380px);height:100dvh;display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;margin:0;padding:clamp(92px,15dvh,132px) var(--gutter) max(32px,env(safe-area-inset-bottom));border-top:0;border-left:1px solid var(--line);background:var(--paper);overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);visibility:hidden;pointer-events:none;transition:transform .32s cubic-bezier(.22,.68,0,1),visibility 0s .32s}
+.js .site-header nav.is-open{transform:translateX(0);visibility:visible;pointer-events:auto;transition-delay:0s}
+.js .site-header nav a{flex-shrink:0;min-height:64px;padding:16px 0;border-bottom:1px solid var(--line);font-size:26px;line-height:1.2;text-transform:none;letter-spacing:-.5px}
+.js .site-header nav a[aria-current]{font-weight:600;border-bottom-color:var(--ink)}
+.js .site-header nav a:hover{border-bottom-color:var(--ink)}
+.js .site-header nav .arrow-link{align-items:center;justify-content:space-between}
+.js .site-header nav .link-arrow,.js .site-header nav .mobile-arrow{width:26px;height:26px}
+.js .site-header nav .link-arrow{transform:none}
 main{padding-top:31px;padding-bottom:65px}.site-footer{min-height:105px;grid-template-columns:minmax(0,1fr) auto;padding:24px 0;gap:10px}.footer-credit{grid-column:1/-1;grid-row:1;justify-self:center}.footer-copyright{grid-column:1;grid-row:2}.footer-github{grid-column:2;grid-row:2}
 .home-intro{grid-template-columns:1fr;gap:51px;padding-top:0;padding-bottom:55px}.home-intro .identity{align-self:start}.portrait{width:min(100%,200px)}.about h2{margin-bottom:24px}.home-links{gap:26px}
 .library,.split-page{grid-template-columns:1fr;gap:42px}.page-heading h1{letter-spacing:-2px}.library-index .page-heading{margin-bottom:30px}.page-description{margin-top:14px}
