@@ -123,7 +123,7 @@ main{min-height:calc(100vh - 211px);padding:47px var(--gutter) 100px;max-width:1
 @media(max-width:1000px){.site-header nav{gap:19px}.wordmark{font-size:16px;letter-spacing:1px}.home-intro,.library,.split-page{gap:6%}.portrait{width:min(100%,240px)}.home-links{gap:23px}}
 @media(max-width:760px){
 :root{--type-page:50px;--type-feature:38px;--type-item:26px;--type-section:16px}
-html{scroll-padding-top:84px;overflow-x:clip}.site-header{position:sticky;top:0;z-index:10;background:var(--paper);height:auto;min-height:60px;margin:0;flex-wrap:wrap;gap:0;padding:8px var(--gutter)}.wordmark{font-size:16px}.menu-toggle{display:none;font-size:12px;text-transform:uppercase;gap:10px;align-items:center;padding:8px 0}.js .menu-toggle{display:flex;min-height:44px;z-index:4}.menu-toggle span{font-size:21px;line-height:1;transition:transform .2s}.menu-toggle[aria-expanded="true"] span{transform:rotate(45deg)}
+html{scroll-padding-top:84px;overflow-x:clip}.site-header{position:sticky;top:0;z-index:10;background:var(--paper);height:auto;min-height:60px;margin:0;flex-wrap:wrap;gap:0;padding:8px var(--gutter)}.wordmark{font-size:18px}.menu-toggle{display:none;font-size:14px;text-transform:uppercase;gap:10px;align-items:center;padding:8px 0}.js .menu-toggle{display:flex;min-height:44px;z-index:4}.menu-toggle span{font-size:24px;line-height:1;transition:transform .2s}.menu-toggle[aria-expanded="true"] span{transform:rotate(45deg)}
 .header-particles{display:none}.site-header nav{width:100%;gap:12px 25px;flex-wrap:wrap;padding-top:18px;margin-top:17px;border-top:1px solid var(--line)}
 /* The mobile drawer overlays the page without changing the header's height. */
 html.menu-open{overflow:hidden;overscroll-behavior:none}
@@ -142,6 +142,7 @@ main{padding-top:31px;padding-bottom:65px}.site-footer{min-height:105px;grid-tem
 .library,.split-page{grid-template-columns:1fr;gap:42px}.page-heading h1{letter-spacing:-2px}.library-index .page-heading{margin-bottom:30px}.page-description{margin-top:14px}
 .library-index,.page-teaching .split-page>.page-heading,.contact-page>.page-heading{position:static;max-height:none;overflow:visible}.js .library-detail{position:static;max-height:none;overflow:visible;padding-right:0}.paper-links{gap:16px 22px}.detail-panel{scroll-margin-top:24px}.research-group{scroll-margin-top:24px}.index-note{margin-top:19px}.data-map iframe{height:390px}.data-map figcaption{flex-wrap:wrap;gap:6px 14px}.section-index{margin-top:30px}.course-group+.course-group{margin-top:33px}.contact-emails{margin-top:30px}.contact-content section>h2{margin-bottom:16px}
 }
+@media(max-width:360px){.wordmark{font-size:17px;letter-spacing:.4px}.menu-toggle{gap:8px}}
 .research-library .library-detail,.data-library .library-detail{position:static;max-height:none;overflow:visible;padding-right:0}
 .data-library .detail-panel{scroll-margin-top:28px}
 .data-library .detail-panel+.detail-panel{margin-top:48px}
