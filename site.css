@@ -119,11 +119,17 @@ main{min-height:calc(100vh - 211px);padding:47px var(--gutter) 100px;max-width:1
 .office{margin-top:0}
 .office address{font-style:normal;font-size:var(--type-section);line-height:1.5;margin-bottom:24px}
 .office iframe{width:100%;height:285px;border:0;display:block;margin-top:30px;filter:grayscale(100%)}
+@media screen and (min-width:761px){
+.site-header nav.is-sticky{position:fixed;top:12px;left:var(--desktop-nav-left);width:var(--desktop-nav-width);z-index:10;background:var(--paper)}
+.site-header nav.is-sticky::before{content:"";position:absolute;top:-12px;bottom:-12px;left:calc(var(--desktop-nav-background-left) - var(--desktop-nav-left));right:0;z-index:-1;background:var(--paper);border-bottom:1px solid transparent}
+.site-header nav.is-sticky.has-divider::before{border-bottom-color:var(--line)}
+}
 @media(min-width:1800px){.site-header,.site-footer{max-width:1688px;margin-left:auto;margin-right:auto}}
 @media(max-width:1000px){.site-header nav{gap:19px}.wordmark{font-size:16px;letter-spacing:1px}.home-intro,.library,.split-page{gap:6%}.portrait{width:min(100%,240px)}.home-links{gap:23px}}
 @media(max-width:760px){
 :root{--type-page:50px;--type-feature:38px;--type-item:26px;--type-section:16px}
 html{scroll-padding-top:84px;overflow-x:clip}.site-header{--mobile-header-size:18px;position:sticky;top:0;z-index:10;background:var(--paper);height:auto;min-height:60px;margin:0;flex-wrap:wrap;gap:0;padding:8px var(--gutter)}.wordmark{font-size:var(--mobile-header-size)}.menu-toggle{display:none;font-size:var(--mobile-header-size);text-transform:uppercase;gap:10px;align-items:center;padding:8px 0}.js .menu-toggle{display:flex;min-height:44px;z-index:4}.menu-toggle span{font-size:24px;line-height:1;transition:transform .2s}.menu-toggle[aria-expanded="true"] span{transform:rotate(45deg)}
+.site-header::after{content:"";position:absolute;left:var(--gutter);right:var(--gutter);bottom:0;height:1px;background:var(--line);pointer-events:none}
 .header-particles{display:none}.site-header nav{width:100%;gap:12px 25px;flex-wrap:wrap;padding-top:18px;margin-top:17px;border-top:1px solid var(--line)}
 /* The mobile drawer overlays the page without changing the header's height. */
 html.menu-open{overflow:hidden;overscroll-behavior:none}

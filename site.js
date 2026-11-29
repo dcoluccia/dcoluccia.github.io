@@ -3,6 +3,47 @@ document.documentElement.classList.add('js');
 
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#site-nav');
+
+// Keep the desktop links in view while the name scrolls away with the header.
+if (navigation) {
+  const desktopNavigation = window.matchMedia('(min-width: 761px)');
+  const navigationDivider = document.querySelector('[data-nav-divider]');
+  let navigationTop = 0;
+  let navigationFrame = 0;
+
+  function updateDesktopNavigation() {
+    navigationFrame = 0;
+    const sticky = desktopNavigation.matches && window.scrollY > navigationTop - 12;
+    navigation.classList.toggle('is-sticky', sticky);
+    // The first content rule takes over as the underline when it reaches the bar.
+    const dividerReachedNavigation = sticky && navigationDivider &&
+      navigationDivider.getBoundingClientRect().top <= navigation.getBoundingClientRect().bottom + 11;
+    navigation.classList.toggle('has-divider', Boolean(dividerReachedNavigation));
+  }
+
+  function measureDesktopNavigation() {
+    navigation.classList.remove('is-sticky');
+    if (desktopNavigation.matches) {
+      const bounds = navigation.getBoundingClientRect();
+      const content = document.querySelector('.library-detail, .about, .split-page > :last-child');
+      const backgroundLeft = Math.min(content?.getBoundingClientRect().left ?? bounds.left, bounds.left);
+      navigationTop = bounds.top + window.scrollY;
+      navigation.style.setProperty('--desktop-nav-left', `${bounds.left}px`);
+      navigation.style.setProperty('--desktop-nav-width', `${bounds.width}px`);
+      navigation.style.setProperty('--desktop-nav-background-left', `${backgroundLeft}px`);
+    }
+    updateDesktopNavigation();
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!navigationFrame) navigationFrame = requestAnimationFrame(updateDesktopNavigation);
+  }, { passive: true });
+  window.addEventListener('resize', measureDesktopNavigation);
+  window.addEventListener('pageshow', measureDesktopNavigation);
+  desktopNavigation.addEventListener('change', measureDesktopNavigation);
+  measureDesktopNavigation();
+}
+
 if (menu && navigation) {
   const mobileMenu = window.matchMedia('(max-width: 760px)');
   const header = menu.closest('.site-header');
